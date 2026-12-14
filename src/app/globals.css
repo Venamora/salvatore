@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface-card: var(--surface-card);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-income: var(--semantic-income);
+  --color-expense: var(--semantic-expense);
+  --color-warning: var(--semantic-warning);
+  --color-transfer: var(--semantic-transfer);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-4xl: 28px;
+}
+
+:root {
+  /* Salvatore Design Tokens — Light Mode */
+  --bg-canvas: #f2f2f7;
+  --surface-card: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #e5e5ea;
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-tertiary: #94a3b8;
+  --accent-primary: #007aff;
+  --accent-primary-soft: rgba(0, 122, 255, 0.12);
+  --semantic-income: #16a34a;
+  --semantic-expense: #dc2626;
+  --semantic-warning: #d97706;
+  --semantic-transfer: #475569;
+
+  /* shadcn/ui semantic bindings */
+  --background: var(--bg-canvas);
+  --foreground: var(--text-primary);
+  --card: var(--surface-card);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface-subtle);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--surface-subtle);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--accent-primary-soft);
+  --accent-foreground: var(--accent-primary);
+  --destructive: var(--semantic-expense);
+  --border: var(--border-hairline);
+  --input: rgba(15, 23, 42, 0.12);
+  --ring: var(--accent-primary);
+  --radius: 0.875rem;
+}
+
+.dark {
+  /* Salvatore Design Tokens — Dark Mode (OLED-friendly) */
+  --bg-canvas: #000000;
+  --surface-card: #1c1c1e;
+  --surface-elevated: #2c2c2e;
+  --surface-subtle: #2c2c2e;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --accent-primary: #0a84ff;
+  --accent-primary-soft: rgba(10, 132, 255, 0.18);
+  --semantic-income: #34d399;
+  --semantic-expense: #fb7185;
+  --semantic-warning: #fbbf24;
+  --semantic-transfer: #94a3b8;
+
+  /* shadcn/ui semantic bindings */
+  --background: var(--bg-canvas);
+  --foreground: var(--text-primary);
+  --card: var(--surface-card);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface-subtle);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--surface-subtle);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--accent-primary-soft);
+  --accent-foreground: var(--accent-primary);
+  --destructive: var(--semantic-expense);
+  --border: var(--border-hairline);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: var(--accent-primary);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--bg-canvas);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+/* ==========================================================================
+   Liquid Glass Material System (docs/DESIGN.md Section 3)
+   ========================================================================== */
+
+/* Tier 1 — Floating Bottom Navbar */
+.glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.52) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1px rgba(15, 23, 42, 0.04),
+    0 12px 32px -4px rgba(15, 23, 42, 0.14),
+    0 4px 12px -2px rgba(15, 23, 42, 0.06);
+}
+
+.dark .glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(44, 44, 48, 0.68) 0%,
+    rgba(24, 24, 28, 0.56) 100%
+  );
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.06),
+    0 16px 36px -4px rgba(0, 0, 0, 0.65),
+    0 4px 14px -2px rgba(0, 0, 0, 0.4);
+}
+
+/* Tier 2 — Elevated Center '+' Liquid Glass Orb */
+.glass-fab {
+  background: linear-gradient(
+    145deg,
+    rgba(30, 144, 255, 0.92) 0%,
+    rgba(0, 122, 255, 0.88) 55%,
+    rgba(0, 94, 214, 0.95) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(200%);
+  backdrop-filter: blur(16px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 4px rgba(0, 48, 135, 0.28),
+    0 10px 24px -4px rgba(0, 122, 255, 0.52),
+    0 4px 10px -2px rgba(0, 122, 255, 0.28);
+}
+
+.dark .glass-fab {
+  background: linear-gradient(
+    145deg,
+    rgba(56, 158, 255, 0.92) 0%,
+    rgba(10, 132, 255, 0.88) 55%,
+    rgba(0, 102, 224, 0.95) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55),
+    0 12px 28px -4px rgba(10, 132, 255, 0.58);
+}
+
+/* Tier 3 — Hero Net Worth Liquid Glass Card */
+.glass-hero {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    0 10px 28px -6px rgba(15, 23, 42, 0.08);
+}
+
+.dark .glass-hero {
+  background: linear-gradient(
+    165deg,
+    rgba(44, 44, 48, 0.72) 0%,
+    rgba(24, 24, 28, 0.58) 100%
+  );
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.2),
+    0 12px 32px -8px rgba(0, 0, 0, 0.55);
+}
+
+/* Tier 3 — Bottom Sheet Drawer */
+.glass-sheet {
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  backdrop-filter: blur(32px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    0 -12px 36px -6px rgba(15, 23, 42, 0.14);
+}
+
+.dark .glass-sheet {
+  background: rgba(28, 28, 30, 0.86);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  backdrop-filter: blur(32px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.18),
+    0 -16px 40px -6px rgba(0, 0, 0, 0.7);
+}
+
+/* Reduced Transparency Accessibility Fallback */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-nav,
+  .glass-hero,
+  .glass-sheet {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--surface-card);
+    border-color: var(--border-hairline);
+  }
+
+  .glass-fab {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--accent-primary);
+  }
+}
+
+/* Curated Apple Wallet Card Presets (docs/DESIGN.md Section 2.2) */
+.wallet-ocean-blue {
+  background: linear-gradient(135deg, #007aff 0%, #0051d5 100%);
+  color: #ffffff;
+}
+
+.wallet-aqua-mint {
+  background: linear-gradient(135deg, #00a8e8 0%, #00c896 100%);
+  color: #ffffff;
+}
+
+.wallet-royal-violet {
+  background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+  color: #ffffff;
+}
+
+.wallet-sunset-coral {
+  background: linear-gradient(135deg, #ff6b4a 0%, #e11d48 100%);
+  color: #ffffff;
+}
+
+.wallet-graphite-cash {
+  background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+  color: #ffffff;
+}
+
+.wallet-obsidian-card {
+  background: linear-gradient(135deg, #1e1e22 0%, #09090b 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
