@@ -11,6 +11,7 @@ import {
   Zap,
 } from "lucide-react";
 import { AppHeader } from "@/components/layout/app-header";
+import { TabPageTransition } from "@/components/layout/tab-page-transition";
 import { Badge } from "@/components/ui/badge";
 import { MoneyText } from "@/components/ui/money-text";
 import { springs } from "@/lib/motion";
@@ -83,7 +84,8 @@ export default function ActivityShellPage() {
   );
 
   return (
-    <main className="flex flex-col gap-5">
+    <TabPageTransition>
+      <main className="flex flex-col gap-5">
       <AppHeader title="Activity" subtitle="December 2026" />
 
       {/* Segmented Toggle: Transactions | Analytics */}
@@ -196,6 +198,7 @@ export default function ActivityShellPage() {
           </Badge>
         </section>
       )}
-    </main>
+      </main>
+    </TabPageTransition>
   );
 }

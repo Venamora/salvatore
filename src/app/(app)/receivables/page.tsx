@@ -2,6 +2,7 @@
 
 import { ChevronRight, Link2 } from "lucide-react";
 import { AppHeader } from "@/components/layout/app-header";
+import { TabPageTransition } from "@/components/layout/tab-page-transition";
 import { Badge } from "@/components/ui/badge";
 import { MoneyText } from "@/components/ui/money-text";
 
@@ -42,7 +43,8 @@ const SAMPLE_CONTACTS = [
 
 export default function ReceivablesShellPage() {
   return (
-    <main className="relative flex flex-col gap-5">
+    <TabPageTransition>
+      <main className="relative flex flex-col gap-5">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-16 left-1/2 -z-10 h-40 w-64 -translate-x-1/2 rounded-full bg-[#007AFF]/14 blur-3xl dark:bg-[#0A84FF]/20"
@@ -134,6 +136,7 @@ export default function ReceivablesShellPage() {
           ))}
         </div>
       </section>
-    </main>
+      </main>
+    </TabPageTransition>
   );
 }

@@ -17,6 +17,7 @@ import {
 import Link from "next/link";
 import { AppHeader } from "@/components/layout/app-header";
 import { useAppUser } from "@/components/layout/app-shell";
+import { TabPageTransition } from "@/components/layout/tab-page-transition";
 import { Badge } from "@/components/ui/badge";
 import { MoneyText } from "@/components/ui/money-text";
 
@@ -117,7 +118,8 @@ export default function HomeShellPage() {
   const firstName = user.name.trim().split(/\s+/)[0] || "there";
 
   return (
-    <main className="relative flex flex-col gap-5">
+    <TabPageTransition>
+      <main className="relative flex flex-col gap-5">
       {/* Subtle Ocean Blue ambient aura behind Hero Liquid Glass Card */}
       <div
         aria-hidden="true"
@@ -230,6 +232,8 @@ export default function HomeShellPage() {
       {/* Active Receivables Callout Pill */}
       <Link
         href="/receivables"
+        prefetch={true}
+        transitionTypes={["nav-forward"]}
         className="flex items-center justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 py-3.5 transition-colors hover:bg-[var(--surface-elevated)]"
       >
         <div className="flex items-center gap-2.5">
@@ -256,6 +260,8 @@ export default function HomeShellPage() {
           </h2>
           <Link
             href="/activity"
+            prefetch={true}
+            transitionTypes={["nav-forward"]}
             className="text-[13px] font-semibold text-[var(--accent-primary)]"
           >
             See All
@@ -306,6 +312,7 @@ export default function HomeShellPage() {
           })}
         </div>
       </section>
-    </main>
+      </main>
+    </TabPageTransition>
   );
 }

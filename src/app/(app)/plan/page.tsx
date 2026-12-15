@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { AppHeader } from "@/components/layout/app-header";
 import { useAppUser } from "@/components/layout/app-shell";
+import { TabPageTransition } from "@/components/layout/tab-page-transition";
 import { Badge } from "@/components/ui/badge";
 import { MoneyText } from "@/components/ui/money-text";
 import { springs } from "@/lib/motion";
@@ -72,7 +73,8 @@ export default function PlanShellPage() {
   const activeTheme = mounted ? (theme ?? "system") : "system";
 
   return (
-    <main className="flex flex-col gap-5">
+    <TabPageTransition>
+      <main className="flex flex-col gap-5">
       <AppHeader title="Plan" subtitle="Budgets, recurring & settings" />
 
       {/* Monthly Budgets Preview */}
@@ -239,6 +241,7 @@ export default function PlanShellPage() {
           </div>
         </div>
       </section>
-    </main>
+      </main>
+    </TabPageTransition>
   );
 }
