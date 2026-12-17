@@ -85,7 +85,7 @@ export function QuickActionSheet() {
             dragConstraints={{ top: 0 }}
             dragElastic={{ top: 0.06, bottom: 0.35 }}
             onDragEnd={handleDragEnd}
-            className="glass-sheet fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[82dvh] w-full max-w-[460px] overflow-y-auto rounded-t-[28px] px-5 pt-3 pb-[calc(100px+env(safe-area-inset-bottom))]"
+            className="glass-sheet fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[82dvh] w-full max-w-[460px] overflow-y-auto rounded-t-[28px] px-5 pt-3 pb-[calc(112px+env(safe-area-inset-bottom))]"
           >
             {/* iOS Drag Handle */}
             <div className="mb-3 flex justify-center">

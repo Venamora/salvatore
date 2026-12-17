@@ -33,7 +33,7 @@ export function AppShell({ user, children }: AppShellProps) {
     <AppUserContext.Provider value={user}>
       <PrivacyProvider>
         <QuickAddSheetProvider>
-          <div className="relative mx-auto min-h-dvh w-full max-w-[460px] px-4 pb-[calc(116px+env(safe-area-inset-bottom))]">
+          <div className="relative mx-auto min-h-dvh w-full max-w-[460px] px-4 pb-[calc(128px+env(safe-area-inset-bottom))]">
             {children}
           </div>
           <QuickActionSheet />
