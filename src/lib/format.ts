@@ -122,3 +122,97 @@ export function formatJakartaTime(date: Date | string): string {
     hour12: false,
   }).format(value);
 }
+
+/**
+ * Given "YYYY-MM", returns inclusive start and exclusive end Date bounds in UTC
+ * corresponding to the Asia/Jakarta (UTC+7) calendar month.
+ */
+export function getJakartaMonthBoundsUtc(month: string): {
+  start: Date;
+  end: Date;
+} {
+  const [yearStr, monthStr] = month.split("-");
+  const year = Number(yearStr);
+  const monthIndex = Number(monthStr) - 1;
+
+  const start = new Date(Date.UTC(year, monthIndex, 1, -7, 0, 0, 0));
+  const end = new Date(Date.UTC(year, monthIndex + 1, 1, -7, 0, 0, 0));
+  return { start, end };
+}
+
+/**
+ * Shifts a "YYYY-MM" month key by delta months (e.g., -1 for previous, +1 for next).
+ */
+export function shiftMonthKey(month: string, delta: number): string {
+  const [yearStr, monthStr] = month.split("-");
+  const date = new Date(Date.UTC(Number(yearStr), Number(monthStr) - 1 + delta, 1));
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, "0");
+  return `${y}-${m}`;
+}
+
+/**
+ * Formats "YYYY-MM" as "December 2026".
+ */
+export function formatMonthLabel(month: string): string {
+  const [yearStr, monthStr] = month.split("-");
+  const date = new Date(Date.UTC(Number(yearStr), Number(monthStr) - 1, 15));
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+}
+
+/**
+ * Converts a Date or ISO string to "YYYY-MM-DDTHH:mm" in Asia/Jakarta for <input type="datetime-local">.
+ */
+export function toJakartaDatetimeLocal(date: Date | string = new Date()): string {
+  const value = typeof date === "string" ? new Date(date) : date;
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: JAKARTA_TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(value);
+
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  const hour = map.hour === "24" ? "00" : map.hour;
+  return `${map.year}-${map.month}-${map.day}T${hour}:${map.minute}`;
+}
+
+/**
+ * Converts a "YYYY-MM-DDTHH:mm" value interpreted in Asia/Jakarta (+07:00) into an ISO-8601 UTC string.
+ */
+export function fromJakartaDatetimeLocal(localValue: string): string {
+  const normalized = localValue.length === 16 ? `${localValue}:00` : localValue;
+  return new Date(`${normalized}+07:00`).toISOString();
+}
+
+/**
+ * Formats a Jakarta date key ("YYYY-MM-DD") into "Today", "Yesterday", or "12 Dec".
+ */
+export function formatRelativeJakartaDay(
+  dateKey: string,
+  now: Date = new Date(),
+): string {
+  const todayKey = getJakartaDateKey(now);
+  if (dateKey === todayKey) return "Today";
+
+  const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+  if (dateKey === getJakartaDateKey(yesterday)) return "Yesterday";
+
+  const [y, m, d] = dateKey.split("-").map(Number);
+  const currentYear = Number(todayKey.slice(0, 4));
+  const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "short",
+    ...(y !== currentYear ? { year: "numeric" } : {}),
+  }).format(dt);
+}
