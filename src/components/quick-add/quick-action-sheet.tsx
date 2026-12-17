@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { Camera, PenLine, Sparkles } from "lucide-react";
+import { AiQuickTab } from "@/components/quick-add/ai-quick-tab";
 import { ManualTxForm } from "@/components/quick-add/manual-tx-form";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -23,7 +24,8 @@ const QUICK_ADD_TABS: Array<{
 ];
 
 export function QuickActionSheet() {
-  const { isOpen, activeTab, setActiveTab, close } = useQuickAddSheet();
+  const { isOpen, activeTab, manualPrefillText, setActiveTab, close } =
+    useQuickAddSheet();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -97,9 +99,9 @@ export function QuickActionSheet() {
               <h2 className="text-[18px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
                 Quick Add
               </h2>
-              {activeTab !== "manual" ? (
+              {activeTab === "scan" ? (
                 <Badge className="rounded-full bg-[var(--accent-primary-soft)] text-[11px] font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-primary-soft)]">
-                  {activeTab === "ai" ? "Phase 5" : "Phase 6"}
+                  Phase 6
                 </Badge>
               ) : null}
             </div>
@@ -148,29 +150,9 @@ export function QuickActionSheet() {
               })}
             </div>
 
-            {/* Phase 3 Tab Preview Panels */}
+            {/* Quick Add Tab Content */}
             <div className="mt-4">
-              {activeTab === "ai" ? (
-                <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4">
-                  <div className="flex items-center gap-2 text-[14px] font-semibold text-[var(--text-primary)]">
-                    <Sparkles
-                      className="h-4 w-4 text-[var(--accent-primary)]"
-                      strokeWidth={1.75}
-                    />
-                    Natural Language AI Entry
-                  </div>
-                  <p className="mt-1.5 text-[13px] leading-[18px] text-[var(--text-secondary)]">
-                    Type casual Indonesian or English like{" "}
-                    <span className="font-medium text-[var(--text-primary)]">
-                      &ldquo;28 rb kopi kenangan tadi jam 2&rdquo;
-                    </span>{" "}
-                    for a 1-tap confirmation card.
-                  </p>
-                  <div className="mt-3 rounded-[14px] border border-dashed border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 px-3.5 py-3 text-[13px] text-[var(--text-tertiary)]">
-                    Gemini Flash parser will be wired in Phase 5.
-                  </div>
-                </div>
-              ) : null}
+              {activeTab === "ai" ? <AiQuickTab onSuccess={close} /> : null}
 
               {activeTab === "scan" ? (
                 <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4">
@@ -193,7 +175,11 @@ export function QuickActionSheet() {
               ) : null}
 
               {activeTab === "manual" ? (
-                <ManualTxForm onSuccess={close} />
+                <ManualTxForm
+                  key={manualPrefillText ?? "manual-default"}
+                  initialMerchantText={manualPrefillText}
+                  onSuccess={close}
+                />
               ) : null}
             </div>
           </motion.section>

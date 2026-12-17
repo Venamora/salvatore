@@ -21,6 +21,7 @@ import type { MANUAL_TRANSACTION_TYPES } from "@/lib/validation/finance";
 type ManualTxType = (typeof MANUAL_TRANSACTION_TYPES)[number];
 
 interface ManualTxFormProps {
+  initialMerchantText?: string | null;
   onSuccess?: () => void;
 }
 
@@ -31,7 +32,10 @@ function parsePositiveDigits(raw: string): number {
   return Number.isFinite(num) ? num : 0;
 }
 
-export function ManualTxForm({ onSuccess }: ManualTxFormProps) {
+export function ManualTxForm({
+  initialMerchantText,
+  onSuccess,
+}: ManualTxFormProps) {
   const walletsQuery = useWallets(false);
   const categoriesQuery = useCategories();
   const createTx = useCreateTransaction();
@@ -52,7 +56,7 @@ export function ManualTxForm({ onSuccess }: ManualTxFormProps) {
   const [selectedWalletId, setSelectedWalletId] = useState<string>("");
   const [selectedToWalletId, setSelectedToWalletId] = useState<string>("");
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("");
-  const [merchant, setMerchant] = useState("");
+  const [merchant, setMerchant] = useState(initialMerchantText ?? "");
   const [note, setNote] = useState("");
   const [occurredAtLocal, setOccurredAtLocal] = useState(() =>
     toJakartaDatetimeLocal(new Date()),
