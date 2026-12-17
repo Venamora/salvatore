@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { Camera, PenLine, Sparkles } from "lucide-react";
+import { ManualTxForm } from "@/components/quick-add/manual-tx-form";
 import { Badge } from "@/components/ui/badge";
 import {
   type QuickAddTab,
@@ -96,9 +97,11 @@ export function QuickActionSheet() {
               <h2 className="text-[18px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
                 Quick Add
               </h2>
-              <Badge className="rounded-full bg-[var(--accent-primary-soft)] text-[11px] font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-primary-soft)]">
-                Shell Preview
-              </Badge>
+              {activeTab !== "manual" ? (
+                <Badge className="rounded-full bg-[var(--accent-primary-soft)] text-[11px] font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-primary-soft)]">
+                  {activeTab === "ai" ? "Phase 5" : "Phase 6"}
+                </Badge>
+              ) : null}
             </div>
 
             {/* 3-Mode iOS Segmented Control */}
@@ -190,22 +193,7 @@ export function QuickActionSheet() {
               ) : null}
 
               {activeTab === "manual" ? (
-                <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4">
-                  <div className="flex items-center gap-2 text-[14px] font-semibold text-[var(--text-primary)]">
-                    <PenLine
-                      className="h-4 w-4 text-[var(--accent-primary)]"
-                      strokeWidth={1.75}
-                    />
-                    Manual Entry (Expense · Income · Transfer)
-                  </div>
-                  <p className="mt-1.5 text-[13px] leading-[18px] text-[var(--text-secondary)]">
-                    Record expenses, income, or wallet-to-wallet transfers with
-                    atomic Neon PostgreSQL balance updates.
-                  </p>
-                  <div className="mt-3 rounded-[14px] border border-dashed border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 px-3.5 py-3 text-[13px] text-[var(--text-tertiary)]">
-                    Manual transaction form will be wired in Phase 4.
-                  </div>
-                </div>
+                <ManualTxForm onSuccess={close} />
               ) : null}
             </div>
           </motion.section>
