@@ -13,10 +13,13 @@ export type QuickAddTab = "ai" | "scan" | "manual";
 interface QuickAddSheetContextValue {
   isOpen: boolean;
   activeTab: QuickAddTab;
+  manualPrefillText: string | null;
   open: (tab?: QuickAddTab) => void;
   close: () => void;
   toggle: () => void;
   setActiveTab: (tab: QuickAddTab) => void;
+  switchToManualWithText: (text: string) => void;
+  clearManualPrefill: () => void;
 }
 
 const QuickAddSheetContext = createContext<QuickAddSheetContextValue | null>(
@@ -30,6 +33,9 @@ export function QuickAddSheetProvider({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<QuickAddTab>("ai");
+  const [manualPrefillText, setManualPrefillText] = useState<string | null>(
+    null,
+  );
 
   const open = useCallback((tab?: QuickAddTab) => {
     if (tab) {
@@ -40,22 +46,49 @@ export function QuickAddSheetProvider({
 
   const close = useCallback(() => {
     setIsOpen(false);
+    setManualPrefillText(null);
   }, []);
 
   const toggle = useCallback(() => {
-    setIsOpen((prev) => !prev);
+    setIsOpen((prev) => {
+      if (prev) {
+        setManualPrefillText(null);
+      }
+      return !prev;
+    });
+  }, []);
+
+  const switchToManualWithText = useCallback((text: string) => {
+    setManualPrefillText(text.trim() || null);
+    setActiveTab("manual");
+  }, []);
+
+  const clearManualPrefill = useCallback(() => {
+    setManualPrefillText(null);
   }, []);
 
   const value = useMemo(
     () => ({
       isOpen,
       activeTab,
+      manualPrefillText,
       open,
       close,
       toggle,
       setActiveTab,
+      switchToManualWithText,
+      clearManualPrefill,
     }),
-    [isOpen, activeTab, open, close, toggle],
+    [
+      isOpen,
+      activeTab,
+      manualPrefillText,
+      open,
+      close,
+      toggle,
+      switchToManualWithText,
+      clearManualPrefill,
+    ],
   );
 
   return (
