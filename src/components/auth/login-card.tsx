@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AlertCircle, Fingerprint, Loader2, Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { SalvatoreLogo } from "@/components/ui/salvatore-logo";
 import { authClient } from "@/lib/auth/auth-client";
 
 interface LoginCardProps {
@@ -87,12 +88,10 @@ export function LoginCard({ initialError }: LoginCardProps) {
   return (
     <div className="glass-hero w-full max-w-[380px] rounded-3xl p-6">
       <div className="flex flex-col items-center text-center">
-        <div
-          aria-hidden="true"
-          className="glass-fab flex h-14 w-14 items-center justify-center rounded-2xl text-[24px] font-extrabold tracking-tight text-white"
-        >
-          S
-        </div>
+        <SalvatoreLogo
+          size={72}
+          className="shadow-[0_10px_28px_-6px_rgba(212,175,55,0.35)]"
+        />
 
         <h1 className="mt-4 text-[24px] leading-[30px] font-bold tracking-[-0.02em] text-[var(--text-primary)]">
           Salvatore

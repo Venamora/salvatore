@@ -8,6 +8,7 @@ import { SignOutButton } from "@/components/auth/sign-out-button";
 import { AppHeader } from "@/components/layout/app-header";
 import { useAppUser } from "@/components/layout/app-shell";
 import { TabPageTransition } from "@/components/layout/tab-page-transition";
+import { ShortcutsSetupCard } from "@/components/plan/shortcuts-setup-card";
 import { Badge } from "@/components/ui/badge";
 import { MoneyText } from "@/components/ui/money-text";
 import { springs } from "@/lib/motion";
@@ -169,11 +170,13 @@ export default function PlanShellPage() {
         </div>
       </section>
 
-      {/* Settings Section (Working Appearance Switcher + Account Sign Out) */}
-      <section>
-        <h2 className="mb-3 text-[16px] font-bold tracking-[-0.01em] text-[var(--text-primary)]">
+      {/* Settings Section (iOS Shortcuts, Appearance Switcher & Account Sign Out) */}
+      <section className="flex flex-col gap-3">
+        <h2 className="text-[16px] font-bold tracking-[-0.01em] text-[var(--text-primary)]">
           Settings
         </h2>
+
+        <ShortcutsSetupCard />
 
         <div className="flex flex-col gap-3 rounded-3xl border border-[var(--border-hairline)] bg-[var(--surface-card)] p-4">
           <div>

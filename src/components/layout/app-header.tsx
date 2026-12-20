@@ -2,6 +2,7 @@
 
 import { useAppUser } from "@/components/layout/app-shell";
 import { PrivacyToggle } from "@/components/layout/privacy-toggle";
+import { SalvatoreLogo } from "@/components/ui/salvatore-logo";
 
 interface AppHeaderProps {
   title: string;
@@ -19,16 +20,19 @@ export function AppHeader({ title, subtitle }: AppHeaderProps) {
   const user = useAppUser();
 
   return (
-    <header className="flex items-center justify-between pt-[calc(env(safe-area-inset-top)+12px)] pb-1">
-      <div className="min-w-0">
-        {subtitle ? (
-          <p className="truncate text-[13px] font-medium text-[var(--text-secondary)]">
-            {subtitle}
-          </p>
-        ) : null}
-        <h1 className="truncate text-[24px] leading-[30px] font-bold tracking-[-0.02em] text-[var(--text-primary)]">
-          {title}
-        </h1>
+    <header className="flex items-center justify-between gap-3 pt-[calc(env(safe-area-inset-top)+12px)] pb-1">
+      <div className="flex min-w-0 items-center gap-2.5">
+        <SalvatoreLogo size={36} />
+        <div className="min-w-0">
+          {subtitle ? (
+            <p className="truncate text-[13px] font-medium text-[var(--text-secondary)]">
+              {subtitle}
+            </p>
+          ) : null}
+          <h1 className="truncate text-[24px] leading-[30px] font-bold tracking-[-0.02em] text-[var(--text-primary)]">
+            {title}
+          </h1>
+        </div>
       </div>
 
       <div className="flex shrink-0 items-center gap-2">

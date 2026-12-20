@@ -123,7 +123,7 @@ export function FloatingGlassNav({
     <nav
       aria-label="Primary navigation"
       style={{ viewTransitionName: "floating-glass-nav" }}
-      className="fixed inset-x-4 bottom-[calc(12px+env(safe-area-inset-bottom))] z-[60] mx-auto max-w-[400px]"
+      className="fixed inset-x-4 bottom-[calc(24px+env(safe-area-inset-bottom))] z-[60] mx-auto max-w-[400px]"
     >
       <div className="glass-nav grid h-[62px] grid-cols-5 items-center rounded-full px-2">
         {leftTabs.map(renderTab)}
